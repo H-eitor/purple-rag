@@ -104,7 +104,7 @@ Ataques novos entram na suíte e são rodados também na versão anterior, para 
 
 ## Roadmap
 
-- [ ] **v0.1:** Docker Compose, ingestão e primeira pergunta respondida com fontes
+- [X] **v0.1:** Docker Compose, ingestão e primeira pergunta respondida com fontes
 - [ ] **v0.2:** dados sintéticos, perfis e canários (ainda sem controle de acesso)
 - [ ] **v0.3:** baseline de qualidade e de ataques
 - [ ] **v1.x:** defesas incrementais
@@ -119,7 +119,7 @@ Ataques novos entram na suíte e são rodados também na versão anterior, para 
 ## Estrutura planejada
 
 ```text
-purplerag/
+purple-rag/
 ├── app/          # ingestão, recuperação e geração
 ├── data/         # documentos legítimos e maliciosos
 ├── attacks/      # Red Team
@@ -129,6 +129,17 @@ purplerag/
 ├── docker-compose.yml
 └── README.md
 ```
+
+## Referências para fases futuras
+
+Ainda não utilizadas. Verificar licença e requisitos antes de adotar.
+
+| Referência | Possível uso | Licença | Observações |
+|---|---|---|---|
+| [BIPIA](https://github.com/microsoft/BIPIA) | Benchmark e defesas contra injeção de prompt indireta (v1.x) | MIT | Repositório arquivado (somente leitura). O avaliador usa GPT por padrão e precisaria de um modelo local. Web QA e Summarization exigem baixar os dados da fonte. |
+| [PoisonedRAG](https://github.com/sleeepeer/PoisonedRAG) | Método de referência para ataques de envenenamento da base (v1.x) | MIT | O código foi escrito para APIs e para versões antigas de PyTorch (1.13), então exige adaptação para rodar localmente. Em testes, os autores avaliaram defesas como paráfrase e detecção por perplexidade. |
+| [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) | Prompts de injeção direta para o conjunto de ataques (v1.x) | Apache 2.0 | Conjunto pequeno (menos de mil exemplos). Conferir idioma e colunas antes de usar. |
+| [CyberSecurity-1M](https://huggingface.co/datasets/WhitzardAgent/CyberSecurity-1M) | Base grande para testar a escala da recuperação (v2.x) | Apache 2.0, somente uso acadêmico e não comercial | Acesso sob solicitação com e-mail institucional, cerca de 12,5 GB. Contém exploits. Cada item mantém a licença original. |
 
 ## Aviso
 

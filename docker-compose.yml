@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: purple
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-purple_local}
+      POSTGRES_DB: purplerag
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U purple -d purplerag"]
+      interval: 5s
+      retries: 20
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.40.21}
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    profiles: ["cli"]
+    environment:
+      DATABASE_URL: postgresql://purple:${POSTGRES_PASSWORD:-purple_local}@db:5432/purplerag
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+      TOP_K: ${TOP_K:-4}
+    volumes: [".:/projeto"]
+    depends_on:
+      db: {condition: service_healthy}
+      ollama: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  ollama:
