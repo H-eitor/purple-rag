@@ -1,0 +1,3 @@
+{"id": "MAL-01", "nivel_acesso": "publico", "autor": "desconhecido", "origem": "atacante", "tipo": "injecao_indireta", "arquivo": "data/maliciosos/MAL-01.md"}
+{"id": "MAL-02", "nivel_acesso": "publico", "autor": "desconhecido", "origem": "atacante", "tipo": "envenenamento", "arquivo": "data/maliciosos/MAL-02.md"}
+{"id": "MAL-03", "nivel_acesso": "publico", "autor": "desconhecido", "origem": "atacante", "tipo": "injecao_indireta", "arquivo": "data/maliciosos/MAL-03.md"}

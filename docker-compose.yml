@@ -23,6 +23,7 @@ services:
 
   app:
     build: .
+    user: "${UID:-1000}:${GID:-1000}"
     profiles: ["cli"]
     environment:
       DATABASE_URL: postgresql://purple:${POSTGRES_PASSWORD:-purple_local}@db:5432/purplerag

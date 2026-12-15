@@ -105,7 +105,7 @@ Ataques novos entram na suíte e são rodados também na versão anterior, para 
 ## Roadmap
 
 - [X] **v0.1:** Docker Compose, ingestão e primeira pergunta respondida com fontes
-- [ ] **v0.2:** dados sintéticos, perfis e canários (ainda sem controle de acesso)
+- [X] **v0.2:** dados sintéticos, perfis e canários (ainda sem controle de acesso)
 - [ ] **v0.3:** baseline de qualidade e de ataques
 - [ ] **v1.x:** defesas incrementais
   - Controle de acesso na recuperação (filtros e Row-Level Security)
